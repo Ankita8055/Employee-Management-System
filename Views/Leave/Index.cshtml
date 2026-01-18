@@ -1,0 +1,71 @@
+@model IEnumerable<EmployeeManagementSystem.Models.Leave>
+
+@{
+    ViewData["Title"] = "Leaves";
+}
+
+<h1>Leaves</h1>
+
+@if (User.IsInRole("Employee"))
+{
+    <p>
+        <a asp-action="Create" class="btn btn-primary text-white">Apply for Leave</a>
+    </p>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>Employee</th>
+            <th>Type</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Reason</th>
+            <th>Status</th>
+            <th>Applied On</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@item.Employee?.FullName</td>
+            <td>@item.LeaveType</td>
+            <td>@item.FromDate.ToShortDateString()</td>
+            <td>@item.ToDate.ToShortDateString()</td>
+            <td>@item.Reason</td>
+            <td>
+                @if (item.Status == EmployeeManagementSystem.Models.LeaveStatus.Approved)
+                {
+                    <span class="badge bg-success">Approved</span>
+                }
+                else if (item.Status == EmployeeManagementSystem.Models.LeaveStatus.Rejected)
+                {
+                    <span class="badge bg-danger">Rejected</span>
+                }
+                else
+                {
+                    <span class="badge bg-warning text-dark">Pending</span>
+                }
+            </td>
+            <td>@item.AppliedDate.ToShortDateString()</td>
+            <td>
+                @if ((User.IsInRole("Manager") || User.IsInRole("Admin")) && item.Status == EmployeeManagementSystem.Models.LeaveStatus.Pending)
+                {
+                    <form asp-action="Approve" asp-route-id="@item.LeaveId" method="post" style="display:inline;">
+                        <button type="submit" class="btn btn-sm btn-success">Approve</button>
+                    </form>
+                    <form asp-action="Reject" asp-route-id="@item.LeaveId" method="post" style="display:inline;">
+                        <button type="submit" class="btn btn-sm btn-danger">Reject</button>
+                    </form>
+                }
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

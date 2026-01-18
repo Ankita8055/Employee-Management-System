@@ -1,0 +1,28 @@
+## Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Build results
+bin/
+obj/
+
+## Rider
+.idea/
+
+## OS files
+.DS_Store
+Thumbs.db
+
+## Environment files
+appsettings.Development.json
+
+## Logs
+*.log
+
+## SQL Server LocalDB
+*.mdf
+*.ldf
+*.ndf

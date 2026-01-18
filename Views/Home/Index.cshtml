@@ -1,0 +1,33 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome, @User.Identity?.Name!</h1>
+    <p class="lead">Smart Employee Management & Leave Tracking System</p>
+</div>
+
+<div class="row mt-5">
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="col-md-4">
+            <div class="card text-center p-3 mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Manage Employees</h5>
+                    <p class="card-text">Add, update or remove employees.</p>
+                    <a asp-controller="Employee" asp-action="Index" class="btn btn-primary text-white">Go to Employees</a>
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="col-md-4">
+        <div class="card text-center p-3 mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Manage Leaves</h5>
+                <p class="card-text">Apply for leave or view status.</p>
+                <a asp-controller="Leave" asp-action="Index" class="btn btn-primary text-white">Go to Leaves</a>
+            </div>
+        </div>
+    </div>
+</div>
